@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Indigo Bros TCG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div id="homehero"></div>
+            <h1><a href="index.html">Indigo Bros TCG</a></h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="slabs.html">Slabs</a></li>
+                <li><a href="singles.html">Singles</a></li>
+                <li><a href="sealed.html">Sealed</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="selllist.html">Sell List</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section class="page-intro">
+                <h2>Wishlist</h2>
+                <p>Looking for a specific Pokémon or Riftbound card or product? Send us your wishlist and we'll keep an eye out for it and let you know when we find it.</p>
+            </section>
+
+            <section class="rates-section">
+                <h3>What We Pay</h3>
+                <div class="table-wrap">
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                <th scope="col">Sell Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Pokémon Singles</th>
+                                <td>70-80%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Riftbound Singles</th>
+                                <td>70-80%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Slabs</th>
+                                <td>75-85%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="form-hint">Rates are a percentage of current market value and depend on condition and demand.</p>
+            </section>
+
+            <section class="sell-form-section">
+                <form class="sell-form" action="https://formsubmit.co/indigobrostcg@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Wishlist Submission">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://YOURSITE.com/wishlist.html">
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instagram">Instagram <span class="optional">(optional)</span></label>
+                        <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cards">Cards &amp; Items You Want</label>
+                        <textarea id="cards" name="cards" placeholder="Charizard Base Set - PSA 9&#10;Umbreon VMAX Alt Art - NM&#10;Booster box - Surging Sparks" required></textarea>
+                        <p class="form-hint">List one item per line with the set, preferred condition or grade, and your budget if you have one.</p>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Wishlist</button>
+                </form>
+            </section>
+
+            <section class="contact-note">
+                Prefer to message us directly? Reach out anytime.<br>
+                <a href="https://www.instagram.com/indigobrostcg/">Instagram</a> |
+                <a href="mailto:indigobrostcg@gmail.com">Email us</a>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div>&copy;2026<br>INDIGOBROSTCG</div>
+        <div>CONTACT:</div>
+        <div><a href="https://www.instagram.com/indigobrostcg/">INSTAGRAM</a></div>
+        <div><a href="mailto:indigobrostcg@gmail.com">EMAIL</a></div>
+    </footer>
+</body>
+</html>

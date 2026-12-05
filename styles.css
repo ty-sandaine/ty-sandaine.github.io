@@ -24,23 +24,26 @@ body {
 
 header {
     display: grid;
-    grid-template-columns: 120px 1fr 120px;
-    min-height: 140px;
+    grid-template-columns: clamp(140px, 20vw, 240px) 1fr clamp(140px, 20vw, 240px);
+    min-height: 170px;
+    padding: 12px 24px;
     align-items: center;
     text-align: center;
     background-color: var(--background);
 }
 
 #homehero {
-    height: 180px;
+    height: 150px;
     background-image: url("logo.jpeg");
-    background-size: 100% 100%;
+    background-size: contain;
+    background-position: left center;
     background-repeat: no-repeat;
 }
 
 header h1 {
     margin: 0;
     text-align: center;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
 }
 
 header h1 a {
@@ -51,6 +54,9 @@ header h1 a {
 nav {
     padding: 20px 10px;
     background-color: var(--accent);
+    border-top: 2px solid var(--primary);
+    border-bottom: 4px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(164, 153, 234, 0.25);
 }
 
 nav ul {
@@ -82,71 +88,83 @@ nav a:hover {
 }
 
 .about {
-    display: grid;
-    grid-template-columns: 30% 70%;
-    min-height: 380px;
-    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 55px 24px 35px;
     text-align: center;
 }
 
-.about h2 {
-    text-align: center;
+.about h2,
+.new-products h2 {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
     color: var(--text);
+    font-size: 2rem;
+    border-bottom: 3px solid var(--primary);
 }
 
-.about p {
-    padding: 20px;
-    text-align: center;
-    margin: 0;
+.about > p {
+    max-width: 640px;
+    margin: 0 auto 32px;
     color: var(--secondary);
     line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.about-card {
+    display: block;
+    padding: 22px 16px;
+    background-color: var(--accent);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(164, 153, 234, 0.12);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.about-card h3 {
+    margin: 0 0 6px;
+    color: var(--secondary);
+    font-size: 1.2rem;
+}
+
+.about-card span {
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.about-card:hover,
+.about-card:focus-visible {
+    background-color: rgba(139, 137, 189, 0.3);
+    transform: translateY(-4px);
 }
 
 .new-products {
-    display: grid;
-    grid-template-columns: 70% 30%;
-    min-height: 250px;
-    padding: 20px 25px;
-    align-items: center;
-}
-
-.product-display {
-    display: grid;
-    grid-template-columns: 18% 82%;
-    min-height: 190px;
-    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 35px 24px 20px;
     text-align: center;
 }
 
-.product-info {
-    min-height: 190px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    text-align: center;
+.new-products-sub {
+    max-width: 560px;
+    margin: 0 auto 24px;
     color: var(--secondary);
-}
-
-.new-products h2 {
-    text-align: center;
-    color: var(--text);
-}
-
-.product-images {
-    display: flex;
-    min-width: 0;
-    min-height: 190px;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+    line-height: 1.6;
 }
 
 .product-carousel {
     position: relative;
     width: 100%;
     max-width: 680px;
-    height: 190px;
+    height: 340px;
     margin: 0 auto;
     overflow: hidden;
 
@@ -360,11 +378,14 @@ footer a:hover {
 
     header {
         grid-template-columns: 1fr;
-        padding: 15px;
+        min-height: 0;
+        gap: 10px;
+        padding: 18px 15px;
     }
 
     #homehero {
-        height: 80px;
+        height: 110px;
+        background-position: center;
     }
 
     nav ul {
@@ -373,20 +394,12 @@ footer a:hover {
         gap: 12px;
     }
 
-    .about {
-        grid-template-columns: 1fr;
-    }
-
-    .new-products {
-        grid-template-columns: 1fr;
-    }
-
-    .product-display {
+    .about-cards {
         grid-template-columns: 1fr;
     }
 
     .product-carousel {
-        height: 180px;
+        height: 280px;
     }
 
     .product-grid {
@@ -413,11 +426,12 @@ footer a:hover {
     }
 
     .product-carousel {
-        height: 160px;
+        height: 240px;
     }
 
-    .about p {
-        padding: 15px;
+    .about h2,
+    .new-products h2 {
+        font-size: 1.6rem;
     }
 
     nav a {
@@ -438,7 +452,236 @@ footer a:hover {
 
     .product-card img,
     nav a,
-    .product-card {
+    .product-card,
+    .about-card {
         transition: none;
     }
+}
+
+
+/* ===== Sell List Form ===== */
+
+.sell-form-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 35px 24px 55px;
+}
+
+.sell-form {
+    background-color: var(--accent);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 3px 10px rgba(164, 153, 234, 0.12);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.form-group .optional {
+    color: var(--primary);
+    font-weight: normal;
+    font-size: 0.8rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--background);
+    color: var(--secondary);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 8px rgba(164, 153, 234, 0.4);
+}
+
+.form-hint {
+    margin: 6px 0 0;
+    color: var(--text);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary);
+    color: var(--background);
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover,
+.submit-btn:focus-visible {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .sell-form-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .sell-form {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-group input,
+    .form-group textarea,
+    .submit-btn {
+        transition: none;
+    }
+
+    .submit-btn:hover {
+        transform: none;
+    }
+}
+
+
+/* ===== Buy Rates Table ===== */
+
+.rates-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 35px 24px 0;
+}
+
+.rates-section h3 {
+    color: var(--text);
+    font-size: 1.45rem;
+    margin: 0 0 20px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.rates-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--accent);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(164, 153, 234, 0.12);
+}
+
+.rates-table th,
+.rates-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--primary);
+}
+
+.rates-table thead th {
+    background-color: var(--primary);
+    color: var(--background);
+    font-size: 0.9rem;
+}
+
+.rates-table tbody th {
+    color: var(--secondary);
+}
+
+.rates-table tbody td {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.rates-table tbody tr:last-child th,
+.rates-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rates-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.rates-table tbody tr:hover {
+    background-color: rgba(139, 137, 189, 0.2);
+}
+
+.rates-section .form-hint {
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .rates-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rates-table tbody tr {
+        transition: none;
+    }
+}
+
+
+/* ===== Home Page Video ===== */
+
+.video-section {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: center;
+}
+
+.video-frame {
+    width: 100%;
+    max-width: 360px;
+    background-color: var(--accent);
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(164, 153, 234, 0.15);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: var(--background);
 }

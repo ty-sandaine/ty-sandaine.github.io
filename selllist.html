@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell List | Indigo Bros TCG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div id="homehero"></div>
+            <h1><a href="index.html">Indigo Bros TCG</a></h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="slabs.html">Slabs</a></li>
+                <li><a href="singles.html">Singles</a></li>
+                <li><a href="sealed.html">Sealed</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="selllist.html">Sell List</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section class="page-intro">
+                <h2>Sell List</h2>
+                <p>Have Pokémon or Riftbound cards you'd like to sell? Send us your list and we'll get back to you with an offer.</p>
+            </section>
+
+            <section class="rates-section">
+                <h3>What We Pay</h3>
+                <div class="table-wrap">
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                <th scope="col">Buy Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Pokémon Singles</th>
+                                <td>70-80%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Riftbound Singles</th>
+                                <td>70-80%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Slabs</th>
+                                <td>75-85%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="form-hint">Rates are a percentage of current market value and depend on condition and demand.</p>
+            </section>
+
+            <section class="sell-form-section">
+                <form class="sell-form" action="https://formsubmit.co/indigobrostcg@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Sell List Submission">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://YOURSITE.com/selllist.html">
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instagram">Instagram <span class="optional">(optional)</span></label>
+                        <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cards">Cards</label>
+                        <textarea id="cards" name="cards" placeholder="Raichu Base Set Shadowless - MP&#10;Umbreon &amp; Darkrai - NM&#10;Galio T1 - PSA 10" required></textarea>
+                        <p class="form-hint">List one card per line with the set, condition or grade, and your asking price if you have one.</p>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Sell List</button>
+                </form>
+            </section>
+
+            <section class="contact-note">
+                Prefer to message us directly? Reach out anytime.<br>
+                <a href="https://www.instagram.com/indigobrostcg/">Instagram</a> |
+                <a href="mailto:indigobrostcg@gmail.com">Email us</a>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div>&copy;2026<br>INDIGOBROSTCG</div>
+        <div>CONTACT:</div>
+        <div><a href="https://www.instagram.com/indigobrostcg/">INSTAGRAM</a></div>
+        <div><a href="mailto:indigobrostcg@gmail.com">EMAIL</a></div>
+    </footer>
+</body>
+</html>
